@@ -1,0 +1,67 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="mt-3">
+    <div class="row g-2 align-items-center mb-2">
+        <div class="col-12 col-lg-8">
+            <a class="btn btn-success" href="/user/add/">添加</a>
+        </div>
+        <div class="col-12 col-lg-4">
+            <form class="row g-2 justify-content-end" method="get">
+                <div class="col-auto">
+                    <select class="form-select" name="field">
+                        {% for group in field_list %}
+                            {% if group.0 == field %}
+                                <option value="{{ group.0 }}" selected>{{ group.1 }}</option>
+                            {% else %}
+                                <option value="{{ group.0 }}">{{ group.1 }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col">
+                    <input type="text" class="form-control" placeholder="请输入关键字" name="key" value="{{ key }}"/>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-outline-secondary" type="submit">搜索</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>名字</th>
+            <th>年龄</th>
+            <th>手机号</th>
+            <th>邮箱</th>
+            <th>性别</th>
+            <th>所属部门</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for obj in queryset %}
+        <tr>
+            <td>{{obj.id}}</td>
+            <td>{{obj.name}}</td>
+            <td>{{obj.age}}</td>
+            <td>{{obj.mobile}}</td>
+            <td>{{obj.email}}</td>
+            <td>{{obj.get_gender_display}}</td>
+            <td>{{obj.depart.title}}</td>
+            <td>
+                <a href="/user/{{obj.id}}/edit/" class="btn btn-primary btn-sm">编辑</a>
+                <a href="/user/{{obj.id}}/delete/" class="btn btn-danger btn-sm">删除</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+    <ul class="pagination">{{ pager_string }}</ul>
+
+{% endblock %}

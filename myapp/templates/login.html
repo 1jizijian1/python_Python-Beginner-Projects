@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}">
+    <style>
+        .box{
+            width: 400px;
+            min-height: 50px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 20px;
+            border: 1px solid black;
+            padding-left: 30px;
+            padding-right: 30px;
+            padding-bottom: 30px;
+            -webkit-box-shadow: 10px 10px 10px rgba(0,0,0,0.2);
+            box-shadow: 10px 10px 10px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100">
+<div class="box">
+    <h2 class="text-center">
+        用户登陆
+    </h2>
+    <form action="/login/" method="post">
+    {% csrf_token %}
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">账 号</label>
+            <input type="text" class="form-control" id="exampleInputEmail1" name="username" aria-describedby="emailHelp">
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">密 码</label>
+            <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+            <label class="form-check-label" for="exampleCheck1">记住我</label>
+        </div>
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">提 交</button>
+    </form>
+</div>
+</body>
+</html>

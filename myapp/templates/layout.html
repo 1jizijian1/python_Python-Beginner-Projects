@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联通账号系统</title>
+    {% block css %}
+    {% endblock %}
+    <!-- 现在bootstrap在static里面了 -->
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}">
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light border-bottom">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center w-100">
+                <a class="navbar-brand fw-bold me-4" href="#">联通资产管理平台</a>
+                <div class="d-flex flex-grow-1">
+                    <ul class="navbar-nav flex-row gap-3">
+                        <li class="nav-item"><a class="nav-link active" href="/depart/list/">部门管理</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/asset/list/">资产配置</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/user/list/">员工管理</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">权限管理</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">用户管理</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        {{ request.unicom_username }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">个人中心</a></li>
+                        <li><a class="dropdown-item" href="#">我的订单</a></li>
+                        <li><a class="dropdown-item" href="#">账户设置</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#">退出登录</a></li>
+                        <li><a class="dropdown-item text-danger" href="/logout/">用户注销</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    <script src="{% static 'bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
+
+        {% block js %}
+        {% endblock %}
+</body>
+
+
+</html>
